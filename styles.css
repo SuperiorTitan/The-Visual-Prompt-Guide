@@ -454,6 +454,18 @@ body {
   color: var(--forest-deep);
 }
 
+.formula-lead {
+  font-size: 0.86rem;
+  color: #274234;
+  margin: 0;
+}
+
+.formula-note {
+  font-size: 0.81rem;
+  color: #3d5c4c;
+  margin: 0;
+}
+
 .formula-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1792,7 +1804,7 @@ body {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -1810,7 +1822,7 @@ body {
   text-transform: uppercase;
   color: var(--ink-muted);
   text-decoration: none;
-  padding: 5px 7px;
+  padding: 5px 6px;
   border-radius: 5px;
   border: 1px solid transparent;
   background: transparent;
@@ -2897,5 +2909,303 @@ body {
   .prompt-code {
     font-size: 9.6px;
     line-height: 1.42;
+  }
+}
+
+/* ==========================================================================
+   12. DARK MODE (EDITORIAL NOCTURNAL FOREST THEME)
+   ========================================================================== */
+.footer-link-theme {
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+.footer-link-theme:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+  background: var(--forest-tint);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --forest: #5ec294;
+  --forest-deep: #96dfc0;
+  --forest-mid: #3f9c73;
+  --forest-tint: #162920;
+  --paper: #0c1310;
+  --sheet: #131d18;
+  --ink: #edf1ed;
+  --ink-muted: #b2bfb7;
+  --ink-soft: #84948b;
+  --rule: #24362d;
+  --rule-strong: #334b40;
+  --gold: #e6ae50;
+  --gold-tint: #241d11;
+  --code-bg: #0c1410;
+  --shadow-sheet: 0 2px 6px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* Preserve rich dark-forest surfaces where light/white text sits on top */
+html[data-theme="dark"] .cover-section {
+  background: radial-gradient(circle at 22% 18%, #1d4a36 0%, #0d2319 52%, #07140e 100%);
+}
+
+html[data-theme="dark"] .chapter-banner,
+html[data-theme="dark"] .drawer-head,
+html[data-theme="dark"] .fs-modal-head,
+html[data-theme="dark"] .rosetta-table th,
+html[data-theme="dark"] .pdf-ready-banner {
+  background: #173c2c;
+  color: #f3f6f4;
+}
+
+html[data-theme="dark"] .footer-link-accent,
+html[data-theme="dark"] .mode-btn.active,
+html[data-theme="dark"] .chapter-pill.active,
+html[data-theme="dark"] .card-eng-btn.active,
+html[data-theme="dark"] .btn-builder-toggle.in-builder,
+html[data-theme="dark"] .btn-copy-primary,
+html[data-theme="dark"] .btn-copy:hover,
+html[data-theme="dark"] .trouble-term-link:hover {
+  background: #1f543d;
+  border-color: #2f7556;
+  color: #f4f8f5;
+}
+
+html[data-theme="dark"] .footer-link-accent:hover,
+html[data-theme="dark"] .btn-copy-primary:hover {
+  background: #28694d;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-copy-gold {
+  background: #3a2b12;
+  border-color: #826229;
+  color: #f5d89e;
+}
+
+html[data-theme="dark"] .btn-copy-gold:hover {
+  background: #543e19;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .sticky-footer-nav {
+  background: rgba(14, 22, 18, 0.96);
+  border-top-color: var(--rule-strong);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .footer-engine-wrap,
+html[data-theme="dark"] .footer-link-filters.active {
+  border-color: #2f5443;
+}
+
+html[data-theme="dark"] .footer-engine-select option,
+html[data-theme="dark"] .drawer-select option,
+html[data-theme="dark"] .split-select option {
+  background: #131d18;
+  color: #edf1ed;
+}
+
+html[data-theme="dark"] .builder-drawer,
+html[data-theme="dark"] .filters-sheet,
+html[data-theme="dark"] .palette-card,
+html[data-theme="dark"] .security-card,
+html[data-theme="dark"] .comp-card,
+html[data-theme="dark"] .trouble-card,
+html[data-theme="dark"] .lookdev-toggle-card,
+html[data-theme="dark"] .rosetta-table-wrap,
+html[data-theme="dark"] .vibe-prompt-box,
+html[data-theme="dark"] .saved-guide-item {
+  background: var(--sheet);
+  border-color: var(--rule);
+}
+
+html[data-theme="dark"] .filters-close-btn,
+html[data-theme="dark"] .formula-pill,
+html[data-theme="dark"] .chapter-pill,
+html[data-theme="dark"] .card-eng-btn,
+html[data-theme="dark"] .trouble-term-link,
+html[data-theme="dark"] .btn-builder-toggle,
+html[data-theme="dark"] .btn-copy,
+html[data-theme="dark"] .saved-guides-save-row .drawer-input,
+html[data-theme="dark"] .drawer-input,
+html[data-theme="dark"] .drawer-select,
+html[data-theme="dark"] .drawer-textarea,
+html[data-theme="dark"] .search-input:focus {
+  background: #192721;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .btn-builder-toggle:hover {
+  background: #20342b;
+  border-color: var(--forest);
+}
+
+html[data-theme="dark"] .formula-pill,
+html[data-theme="dark"] .trouble-term-link,
+html[data-theme="dark"] .btn-copy {
+  color: var(--forest-deep);
+}
+
+html[data-theme="dark"] .prompt-tabs {
+  background: #17241e;
+}
+
+html[data-theme="dark"] .prompt-tab.active {
+  background: #23382e;
+  color: #edf1ed;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .prompt-code {
+  color: #e4ece6;
+}
+
+html[data-theme="dark"] .term-indepth p {
+  color: #d6dfd9;
+}
+
+html[data-theme="dark"] .term-tldr,
+html[data-theme="dark"] .tldr-banner {
+  color: #f3daad;
+}
+
+html[data-theme="dark"] .trouble-fix {
+  color: #cce5d7;
+}
+
+html[data-theme="dark"] .trouble-actions {
+  border-top-color: var(--rule);
+}
+
+html[data-theme="dark"] .engine-pill {
+  border-color: #5c4924;
+  color: #f0cfa0;
+}
+
+html[data-theme="dark"] .engine-pill:hover {
+  background: #332917;
+}
+
+html[data-theme="dark"] .engine-pill.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #161104;
+}
+
+html[data-theme="dark"] .rosetta-col-active {
+  background: rgba(94, 194, 148, 0.14) !important;
+}
+
+html[data-theme="dark"] .saved-guide-item.active {
+  background: #1a2d24;
+}
+
+html[data-theme="dark"] .saved-guide-btn:hover {
+  background: #1f3329;
+  color: var(--forest-deep);
+}
+
+html[data-theme="dark"] .saved-guide-btn.danger:hover {
+  background: #361916;
+  color: #f6a094;
+  border-color: #b54537;
+}
+
+html[data-theme="dark"] .advisor-card.conflict {
+  background: #2b1513;
+  border-color: #6b2e27;
+  color: #f6b5ac;
+}
+
+html[data-theme="dark"] .advisor-card.perf {
+  background: #272011;
+  border-color: #6b5324;
+  color: #f0d096;
+}
+
+html[data-theme="dark"] .advisor-card.synergy {
+  background: #142a1f;
+  border-color: #2e5c45;
+  color: #bfe3cf;
+}
+
+html[data-theme="dark"] .preset-chip,
+html[data-theme="dark"] .selected-chip {
+  background: #192721;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .preset-chip:hover {
+  background: #22362d;
+  border-color: var(--forest);
+}
+
+html[data-theme="dark"] #builder-clear-btn {
+  color: #f09588 !important;
+}
+
+html[data-theme="dark"] .builder-drawer label {
+  color: var(--ink-muted) !important;
+}
+
+html[data-theme="dark"] .toc-card,
+html[data-theme="dark"] .vibe-card,
+html[data-theme="dark"] .lookdev-controls {
+  background: #17241e;
+  border-color: var(--rule);
+}
+
+html[data-theme="dark"] .toc-card:hover {
+  border-color: var(--forest);
+  background: #1c2d25;
+}
+
+html[data-theme="dark"] .formula-box {
+  border-color: #2b4a3b;
+}
+
+html[data-theme="dark"] .formula-lead {
+  color: #d6e6dd;
+}
+
+html[data-theme="dark"] .formula-note {
+  color: #b5ccc0;
+}
+
+html[data-theme="dark"] .formula-note strong {
+  color: #edf1ed;
+}
+
+html[data-theme="dark"] .toast {
+  background: #1a4734;
+  color: #f4f8f5;
+  border: 1px solid #3c7d60;
+}
+
+/* Always print light ink-on-paper even when Dark Mode is enabled */
+@media print {
+  html[data-theme="dark"] {
+    color-scheme: light;
+    --forest: #143627;
+    --forest-deep: #0e281d;
+    --forest-mid: #1d4d38;
+    --forest-tint: #eef4f0;
+    --paper: #faf9f5;
+    --sheet: #ffffff;
+    --ink: #171a18;
+    --ink-muted: #525954;
+    --ink-soft: #7a827c;
+    --rule: #e4e0d5;
+    --rule-strong: #cfc9ba;
+    --gold: #a86b18;
+    --gold-tint: #fbf5e9;
+    --code-bg: #f5f3ec;
   }
 }

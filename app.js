@@ -8,6 +8,23 @@
   const STORAGE_GUIDES_KEY = "vpg_saved_guides_v1";
   const STORAGE_DRAFT_KEY = "vpg_draft_v1";
   const STORAGE_STARRED_KEY = "vpg_starred_v1";
+  const STORAGE_THEME_KEY = "vpg_theme_v1";
+
+  function applyTheme(theme, persist) {
+    const mode = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", mode);
+    const btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      btn.textContent = mode === "dark" ? "☀" : "☾";
+      const label = mode === "dark" ? "Switch to Light mode" : "Switch to Dark mode";
+      btn.title = label;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    }
+    if (persist) {
+      safeStorageSet(STORAGE_THEME_KEY, mode);
+    }
+  }
 
   function safeStorageGet(key, fallback) {
     try {
@@ -1423,6 +1440,16 @@
 
     // Delegated document clicks
     document.addEventListener("click", (e) => {
+      // Light / Dark theme toggle
+      const themeBtn = e.target.closest("[data-toggle-theme]");
+      if (themeBtn) {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = cur === "dark" ? "light" : "dark";
+        applyTheme(next, true);
+        showToast(next === "dark" ? "Dark mode enabled" : "Light mode enabled");
+        return;
+      }
+
       // Cover artwork plate switcher
       const covBtn = e.target.closest("[data-cover-plate]");
       if (covBtn) {
@@ -2275,6 +2302,8 @@
   // Boot
   function init() {
     hydrateStorageState();
+    const savedTheme = safeStorageGet(STORAGE_THEME_KEY, "light");
+    applyTheme(savedTheme, false);
     document.getElementById("builder-guide-name").value = state.guideName;
     document.getElementById("builder-subject").value = state.builderSubject;
     document.getElementById("builder-notes").value = state.builderNotes;

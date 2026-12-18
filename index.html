@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="68 game-dev, visual, architecture, multiplayer, and modding prompts synced across Roblox Studio, Godot 4, Unreal 5, Unity, Blender, and Three.js. 100% offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Visual Prompt Guide — 6-Engine Game-Dev &amp; Visual Reference" />
+  <meta property="og:description" content="68 illustrated game-dev, visual, and multiplayer prompts synced live across Roblox Studio, Godot 4, Unreal 5, Unity, Blender, and Three.js. 100% offline and free." />
+  <meta property="og:image" content="og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Visual Prompt Guide — 6-Engine Game-Dev Reference" />
+  <meta name="twitter:description" content="68 illustrated game-dev, visual, and multiplayer prompts synced across 6 engines. Free, open, and 100% offline." />
+  <meta name="twitter:image" content="og-cover.jpg" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>The Visual Prompt Guide — Game-Dev, Modding &amp; AI Reference</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143627'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f3c46b' stroke-width='4'/%3E%3Cpolygon points='32,20 42,32 32,44 22,32' fill='%234ee6d4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reading-progress-track" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress"></div></div>
+  <!-- =====================================================================
+       COVER SPREAD
+       ===================================================================== -->
+  <header class="cover-section" id="cover">
+    <div class="cover-inner">
+      <p class="cover-eyebrow">Interactive &amp; Print Reference</p>
+      <h1 class="cover-title">The Visual Prompt Guide</h1>
+
+      <div class="cover-hero-frame" id="cover-hero-frame">
+        <img id="cover-hero-img" data-shader-id="cover_cinema_hero" data-w="1280" data-h="800" alt="Raymarched luminous portal & iridescent crystal hovering over mirror water with volumetric rays and anamorphic flare" />
+      </div>
+
+      <div class="cover-plate-switcher" id="cover-plate-switcher" role="group" aria-label="Choose cover artwork">
+        <button type="button" class="cover-plate-btn active" data-cover-plate="cinema">01 Cinema Prism</button>
+        <button type="button" class="cover-plate-btn" data-cover-plate="cathedral">02 Cathedral God Rays</button>
+        <button type="button" class="cover-plate-btn" data-cover-plate="alpine">03 Alpine Mirror</button>
+        <button type="button" class="cover-plate-btn" data-cover-plate="coupe">04 Vintage Coupe</button>
+      </div>
+
+      <p class="cover-subtitle">68 game-dev, visual &amp; multiplayer prompts across 6 engines.</p>
+      <p class="cover-tagline">
+        A practical reference for visuals, game feel, clean architecture, multiplayer modes, and safe modding. Pick your engine and copy prompts mapped to real properties and APIs.
+      </p>
+
+      <div class="cover-actions">
+        <a href="#contents" class="btn btn-cover-primary">Open Contents</a>
+        <a href="#vibe-playbook" class="btn btn-cover-ghost">Vibe-Coder Playbook</a>
+        <a href="#troubleshoot" class="btn btn-cover-ghost">Fix My Game</a>
+        <a href="#playground" class="btn btn-cover-ghost">Look-Dev Lab</a>
+        <button type="button" class="btn btn-cover-ghost" data-open-builder>Prompt Builder</button>
+        <button type="button" class="btn btn-cover-ghost" data-print-pdf>Download PDF</button>
+      </div>
+
+      <div class="cover-stats">
+        <span><strong>5</strong> Production Acts</span>
+        <span><strong>17</strong> Core Chapters</span>
+        <span><strong>68</strong> Illustrated Terms</span>
+        <span><strong>6 Engines</strong> + MP &amp; Modding</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="book-shell">
+    <!-- ===================================================================
+         TABLE OF CONTENTS + MASTER PROMPT FORMULA
+         =================================================================== -->
+    <section class="editorial-sheet" id="contents">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Navigation &amp; Overview</p>
+          <h2 class="section-title">Contents</h2>
+        </div>
+        <span style="font-size:12px;color:#7a827c;">Select any line to jump straight to its spread</span>
+      </div>
+
+      <div class="toc-columns">
+        <div>
+          <p class="toc-group-label">Game-Dev Production Order — 5 Acts · 17 Chapters (68 Terms)</p>
+          <ul class="toc-list" id="toc-chapters"></ul>
+        </div>
+        <div>
+          <p class="toc-group-label">Getting Started — Controlled Comparisons</p>
+          <ul class="toc-list" id="toc-comparisons"></ul>
+
+          <div class="formula-box">
+            <h3>The 5-Part Best-Results Formula</h3>
+            <p class="formula-lead">
+              Whether prompting an image model or an AI game-dev coding agent, stack your description in this exact order so details reinforce rather than fight each other:
+            </p>
+            <div class="formula-pills">
+              <span class="formula-pill">1. Subject &amp; Action</span>
+              <span class="formula-pill">2. Light Source &amp; Bounce</span>
+              <span class="formula-pill">3. Materials &amp; Roughness</span>
+              <span class="formula-pill">4. Atmosphere &amp; Depth</span>
+              <span class="formula-pill">5. Camera, Lens &amp; Grade</span>
+            </div>
+            <p class="formula-note">
+              Use <strong>+ Add to Prompt Builder</strong> on any card below to assemble engine-native prompts for <strong>Roblox Studio</strong>, <strong>Godot 4</strong>, <strong>Unreal 5</strong>, <strong>Unity</strong>, <strong>Blender</strong>, <strong>Three.js</strong>, or AI Image Models. Note: example photos labeled <em>AI Example</em> are AI-generated illustrations showing what each prompt produces; all other plates are live WebGL shaders.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIBE-CODER META-PROMPTS & ANTI-SPAGHETTI PLAYBOOK
+         =================================================================== -->
+    <section class="editorial-sheet" id="vibe-playbook">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">AI Coding Workflow &nbsp;/&nbsp; Anti-Spaghetti &amp; Bug-Fix Templates</p>
+          <h2 class="section-title">Vibe-Coder Meta-Prompts Playbook</h2>
+        </div>
+        <span id="vibe-engine-label" style="font-size:12px;font-weight:700;color:var(--forest);">Synced to Roblox Studio</span>
+      </div>
+      <p class="section-intro">
+        Copy-paste workflow guardrails for any AI coding agent (Antigravity, Cursor, Claude Code, Roblox Assistant, ChatGPT). Use these to start clean vertical slices, fix bugs without breaking working code, refactor spaghetti, and audit multiplayer/mod security—automatically tailored to your active engine on the bottom bar.
+      </p>
+      <div class="vibe-grid" id="vibe-playbook-root"></div>
+    </section>
+
+    <!-- ===================================================================
+         FIX MY VISUALS & GAME FEEL TROUBLESHOOTING MATRIX
+         =================================================================== -->
+    <section class="editorial-sheet" id="troubleshoot">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow eyebrow-gold">Diagnostic Cheat Sheet &nbsp;/&nbsp; Symptom → Instant Fix</p>
+          <h2 class="section-title">Fix My Visuals &amp; Game Feel</h2>
+        </div>
+        <span id="trouble-engine-label" style="font-size:12px;font-weight:700;color:var(--forest);">Showing fixes for Roblox Studio</span>
+      </div>
+      <p class="section-intro">
+        Not sure which term you need? Pick your engine below (or from the bottom bar anytime) and copy the exact engine-native fix—or switch any card to <strong>AI Image Fix</strong> for Midjourney, Flux, or concept-art generators.
+      </p>
+      <div class="engine-bar trouble-engine-bar" data-global-engine-bar></div>
+      <div class="trouble-grid" id="troubleshoot-root"></div>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE LIVE LOOK-DEV PLAYGROUND (REAL-TIME WEBGL -> PROMPT)
+         =================================================================== -->
+    <section class="editorial-sheet" id="playground">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Interactive Real-Time WebGL Studio &nbsp;/&nbsp; Sliders → Live Prompt</p>
+          <h2 class="section-title">Live Look-Dev Playground</h2>
+        </div>
+        <button type="button" class="saved-guide-btn" id="lookdev-reset-btn">Reset Studio</button>
+      </div>
+      <p class="section-intro">
+        Build instant visual intuition: drag the PBR material, lighting warmth, rim backlight, fog, bokeh aperture, and ACES tone-mapping controls below and watch both the 3D WebGL scene and the engine-native copy-paste prompt rewrite live.
+      </p>
+
+      <div class="lookdev-grid">
+        <div class="lookdev-viewport-col">
+          <div class="lookdev-canvas-wrap">
+            <canvas id="lookdev-canvas" width="760" height="520" aria-label="Interactive real-time WebGL look-dev studio preview"></canvas>
+            <span class="media-origin-badge">Interactive WebGL Studio</span>
+          </div>
+          <div class="lookdev-prompt-box">
+            <div class="lookdev-prompt-head">
+              <div class="mode-switch">
+                <button type="button" class="mode-btn active" data-lookdev-mode="gamedev">Engine Prompt</button>
+                <button type="button" class="mode-btn" data-lookdev-mode="image">Image Prompt</button>
+              </div>
+              <div class="builder-action-row">
+                <button type="button" class="btn-copy btn-copy-primary" id="lookdev-copy-btn">Copy Live Prompt</button>
+                <button type="button" class="btn-copy btn-copy-gold" id="lookdev-send-builder">+ Send to Builder</button>
+              </div>
+            </div>
+            <p class="prompt-code" id="lookdev-prompt-output"></p>
+          </div>
+        </div>
+
+        <div class="lookdev-controls-col">
+          <div class="lookdev-slider-row">
+            <div class="lookdev-slider-label"><span>Surface Roughness</span><span class="lookdev-val" id="val-roughness">0.24</span></div>
+            <input id="sl-roughness" type="range" min="0.05" max="0.95" step="0.01" value="0.24" />
+            <div class="lookdev-scale-hints"><span>0.05 Mirror Gloss</span><span>0.95 Chalk Matte</span></div>
+          </div>
+
+          <div class="lookdev-slider-row">
+            <div class="lookdev-slider-label"><span>Metalness (Dielectric → Metal)</span><span class="lookdev-val" id="val-metalness">0.18</span></div>
+            <input id="sl-metalness" type="range" min="0" max="1" step="0.01" value="0.18" />
+            <div class="lookdev-scale-hints"><span>0.00 Painted Ceramic</span><span>1.00 Brushed Metal</span></div>
+          </div>
+
+          <div class="lookdev-slider-row">
+            <div class="lookdev-slider-label"><span>Rim Backlight Separation</span><span class="lookdev-val" id="val-rim">72%</span></div>
+            <input id="sl-rim" type="range" min="0" max="1" step="0.01" value="0.72" />
+            <div class="lookdev-scale-hints"><span>Off</span><span>Strong Silhouette Rim</span></div>
+          </div>
+
+          <div class="lookdev-slider-row">
+            <div class="lookdev-slider-label"><span>Atmospheric Volumetric Fog</span><span class="lookdev-val" id="val-fog">32%</span></div>
+            <input id="sl-fog" type="range" min="0" max="1" step="0.01" value="0.32" />
+            <div class="lookdev-scale-hints"><span>Crystal Clear</span><span>Dense Volumetric Mist</span></div>
+          </div>
+
+          <div class="lookdev-slider-row">
+            <div class="lookdev-slider-label"><span>Lens Aperture / Bokeh</span><span class="lookdev-val" id="val-bokeh">f/6.5</span></div>
+            <input id="sl-bokeh" type="range" min="0" max="1" step="0.01" value="0.65" />
+            <div class="lookdev-scale-hints"><span>f/16 Deep Focus</span><span>f/1.4 Creamy Bokeh</span></div>
+          </div>
+
+          <div class="lookdev-slider-row">
+            <div class="lookdev-slider-label"><span>Key Light Color Temp</span><span class="lookdev-val" id="val-warmth">4232K</span></div>
+            <input id="sl-warmth" type="range" min="0" max="1" step="0.01" value="0.76" />
+            <div class="lookdev-scale-hints"><span>7500K Cool Moonlight</span><span>3200K Golden Hour</span></div>
+          </div>
+
+          <label class="lookdev-toggle-card">
+            <input id="sl-aces" type="checkbox" checked />
+            <span>
+              <strong>ACES / AgX Filmic Tone Mapping</strong>
+              <small>Uncheck to see raw un-tonemapped linear highlight clipping.</small>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3 CONTROLLED SIDE-BY-SIDE COMPARISON SPREADS
+         =================================================================== -->
+    <div id="comparisons-root"></div>
+
+    <!-- ===================================================================
+         6-ENGINE ROSETTA STONE PROPERTY TRANSLATOR
+         =================================================================== -->
+    <section class="editorial-sheet" id="rosetta">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Cross-Engine Cheat Sheet &nbsp;/&nbsp; Side-by-Side Translator</p>
+          <h2 class="section-title">6-Engine Rosetta Stone</h2>
+        </div>
+        <button type="button" class="btn-copy" data-open-fs-compare>Compare Any 2 Terms</button>
+      </div>
+      <p class="section-intro">
+        Jumping between engines? Find the native property, node, or API equivalent across Roblox Studio, Godot 4, Unreal Engine 5, Unity, Blender, and Three.js in one glance. Click any concept to jump directly to its illustrated card.
+      </p>
+      <div class="rosetta-table-wrap">
+        <table class="rosetta-table">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Roblox Studio</th>
+              <th>Godot 4</th>
+              <th>Unreal 5</th>
+              <th>Unity</th>
+              <th>Blender</th>
+              <th>Three.js</th>
+            </tr>
+          </thead>
+          <tbody id="rosetta-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COMPACT NON-STICKY GLOSSARY HEADER (Filters fold into bottom-bar drawer)
+         =================================================================== -->
+    <section id="glossary">
+      <div class="glossary-compact-bar">
+        <div class="glossary-compact-left">
+          <strong class="glossary-compact-title">Glossary</strong>
+          <span class="glossary-status-label" id="glossary-status-label">Showing all 68 terms</span>
+        </div>
+        <div class="glossary-compact-actions">
+          <button type="button" class="btn-copy" data-toggle-filters>Filters &amp; Chapters</button>
+          <button type="button" class="btn-copy" id="glossary-clear-filter-btn" style="display:none;">Reset Filter</button>
+        </div>
+      </div>
+
+      <!-- 17 Chapters / 68 Illustrated Cards -->
+      <div id="glossary-root"></div>
+    </section>
+  </main>
+
+  <!-- Collapsible Filters & Chapters Sheet (opened on demand from bottom bar or Glossary header) -->
+  <div class="filters-backdrop" id="filters-backdrop"></div>
+  <section class="filters-sheet" id="filters-sheet" role="dialog" aria-modal="false" aria-label="Search and filter glossary">
+    <div class="filters-sheet-head">
+      <strong>Filter &amp; Search Glossary</strong>
+      <button type="button" class="filters-close-btn" data-close-filters aria-label="Close filters">×</button>
+    </div>
+    <div class="glossary-toolbar">
+      <div class="toolbar-top">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            id="glossary-search"
+            class="search-input"
+            type="search"
+            placeholder="Search 68 terms: PvEvP, Co-Op, FSM, spaghetti, NavMesh, HUD, modding, shaders..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Default prompt tab">
+          <button type="button" class="mode-btn" data-global-mode="image">Image Prompts</button>
+          <button type="button" class="mode-btn active" data-global-mode="gamedev">Engine Prompts</button>
+          <button type="button" class="mode-btn" data-global-mode="try">Quick Snippets</button>
+        </div>
+      </div>
+      <div class="engine-bar" id="global-engine-bar" data-global-engine-bar></div>
+      <div class="chapter-pills" id="chapter-pills"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PERSISTENT SINGLE-ROW FOOTER NAV BAR
+       ===================================================================== -->
+  <nav class="sticky-footer-nav" aria-label="Book navigation">
+    <span class="footer-book-label">The Visual Prompt Guide</span>
+    <div class="footer-nav-links">
+      <a href="#contents" class="footer-link">Contents</a>
+      <a href="#vibe-playbook" class="footer-link">Playbook</a>
+      <a href="#troubleshoot" class="footer-link">Fixes</a>
+      <a href="#playground" class="footer-link">Look-Dev</a>
+      <a href="#rosetta" class="footer-link">Rosetta</a>
+      <a href="#glossary" class="footer-link">Glossary</a>
+      <button type="button" class="footer-link footer-link-filters" data-toggle-filters aria-expanded="false" id="footer-filters-btn" title="Open glossary search &amp; chapter filters">
+        Filters <span class="filter-active-badge" id="footer-filter-badge" style="display:none;"></span>
+      </button>
+      <button type="button" class="footer-link" data-open-palette title="Quick Search (Ctrl+K)">Search <kbd class="kbd-mini">Ctrl+K</kbd></button>
+      <label class="footer-engine-wrap" title="Switch active engine across the entire book">
+        <span class="footer-engine-tag">Engine</span>
+        <select id="footer-engine-select" class="footer-engine-select" aria-label="Active Target Engine">
+          <option value="roblox">Roblox Studio</option>
+          <option value="godot">Godot 4</option>
+          <option value="unreal">Unreal Engine 5</option>
+          <option value="unity">Unity (URP/HDRP)</option>
+          <option value="blender">Blender</option>
+          <option value="threejs">Three.js / WebGL</option>
+        </select>
+      </label>
+      <button type="button" class="footer-link footer-link-accent" data-open-builder>
+        Builder <span class="builder-count-pill" id="builder-count">4</span>
+      </button>
+      <button type="button" class="footer-link" data-print-pdf>PDF</button>
+      <button type="button" class="footer-link footer-link-theme" id="theme-toggle-btn" data-toggle-theme aria-pressed="false" aria-label="Switch to Dark mode" title="Switch to Dark mode">☾</button>
+      <button type="button" class="footer-link footer-link-safe" data-open-security title="Security, privacy, and licensing notes">Security Notes</button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       INTERACTIVE PROMPT BUILDER SLIDE-OVER DRAWER
+       ===================================================================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="builder-drawer" id="builder-drawer" aria-label="Live Prompt Builder">
+    <div class="drawer-head">
+      <h2>Live Prompt Builder &amp; Style Guides</h2>
+      <button type="button" class="drawer-close" data-close-builder aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="saved-guides-panel" id="saved-guides-panel">
+        <div class="saved-guides-head">
+          <span class="field-label" style="margin:0;">Saved Project Style Guides <span id="saved-guides-count" style="color:var(--forest);">(0)</span></span>
+          <button type="button" id="guide-new-btn" class="saved-guide-btn" title="Start a fresh unsaved draft">+ New Draft</button>
+        </div>
+        <div class="saved-guides-save-row">
+          <input id="builder-guide-name" class="drawer-input" type="text" placeholder="Project guide name (e.g. Neon Rain Detective)..." maxlength="80" />
+          <button type="button" class="btn-copy btn-copy-primary" id="guide-save-btn">Save Guide</button>
+        </div>
+        <div class="saved-guides-list" id="saved-guides-list"></div>
+      </div>
+
+      <div>
+        <span class="field-label">1. Output Mode</span>
+        <div class="mode-switch" style="width:100%;">
+          <button type="button" class="mode-btn" style="flex:1;" data-builder-mode="image">AI Image</button>
+          <button type="button" class="mode-btn active" style="flex:1;" data-builder-mode="gamedev">Engine Prompt</button>
+          <button type="button" class="mode-btn" style="flex:1;" data-builder-mode="agentspec">AI Agent Spec</button>
+        </div>
+      </div>
+
+      <div id="builder-engine-row">
+        <label class="field-label" for="builder-engine">Target Engine / 3D Tool</label>
+        <select id="builder-engine" class="drawer-select">
+          <option value="roblox">Roblox Studio (Luau)</option>
+          <option value="godot">Godot 4 (GDScript / Forward+)</option>
+          <option value="unreal">Unreal Engine 5 (Lumen + Nanite)</option>
+          <option value="unity">Unity (URP / HDRP / C#)</option>
+          <option value="blender">Blender (Cycles / EEVEE / bpy)</option>
+          <option value="threejs">Three.js / WebGL (JS / GLSL)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="field-label" for="builder-subject">2. Your Scene or Subject</label>
+        <input id="builder-subject" class="drawer-input" type="text" placeholder="Describe your game level, prop, or character..." />
+        <div class="preset-chips" id="builder-presets"></div>
+        <span class="field-label" style="margin-top:10px;">One-Click Genre Art &amp; Tech Bibles</span>
+        <div class="preset-chips" id="builder-genre-bibles"></div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="field-label" style="margin:0;">3. Stacked Visual &amp; Modding Terms</span>
+          <button type="button" id="builder-clear-btn" style="border:none;background:none;color:#8a3022;font-size:11.5px;font-weight:700;cursor:pointer;">Clear All</button>
+        </div>
+        <div class="selected-terms-box" id="builder-selected-chips"></div>
+        <div class="advisor-stack" id="builder-advisor"></div>
+      </div>
+
+      <div>
+        <label class="field-label" for="builder-notes">Project Art / Tech Notes (optional — included in Markdown export)</label>
+        <textarea id="builder-notes" class="drawer-textarea" placeholder="Palette rules, target FPS (60fps), camera FOV, art references, or team constraints..."></textarea>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:#3d4440;cursor:pointer;">
+        <input id="builder-guardrails" type="checkbox" checked />
+        Include anti-artifact &amp; best-results quality guardrails
+      </label>
+
+      <div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+          <span class="field-label" style="margin:0;">4. Ready-to-Paste Master Prompt</span>
+          <div class="builder-action-row">
+            <button type="button" class="btn-copy btn-copy-primary" id="builder-copy-btn">Copy Prompt</button>
+            <button type="button" class="btn-copy" id="builder-copy-md-btn">Copy .md</button>
+            <button type="button" class="btn-copy btn-copy-gold" id="builder-export-md-btn">Download .md</button>
+          </div>
+        </div>
+        <div class="master-output" id="master-prompt-output"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Full-Screen Split Compare Modal (Any Comparison or Any 2 Glossary Terms!) -->
+  <div class="fs-modal" id="fullscreen-split-modal" role="dialog" aria-modal="true" aria-label="Full-Screen Split Compare">
+    <div class="fs-modal-card">
+      <div class="fs-modal-head">
+        <div>
+          <span class="split-compare-pill">Full-Screen Lab</span>
+          <strong style="margin-left:8px;font-family:var(--font-serif);font-size:1.2rem;">Side-by-Side Split Inspector</strong>
+        </div>
+        <div class="split-selectors">
+          <label class="split-select-group" style="color:#d4e4da;">
+            <span>Left:</span>
+            <select id="fs-select-left" class="split-select"></select>
+          </label>
+          <label class="split-select-group" style="color:#d4e4da;">
+            <span>Right:</span>
+            <select id="fs-select-right" class="split-select"></select>
+          </label>
+          <button type="button" class="drawer-close" data-close-fs-compare aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="split-stage fs-split-stage" id="fs-split-stage" data-split-stage="fullscreen" style="--split:50%;" tabindex="0" role="slider" aria-label="Full-screen split comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div class="split-layer split-layer-after" id="fs-layer-after"></div>
+        <div class="split-layer split-layer-before" id="fs-layer-before"></div>
+        <span class="split-badge split-badge-left" id="fs-badge-left">Left</span>
+        <span class="split-badge split-badge-right" id="fs-badge-right">Right</span>
+        <div class="split-divider" aria-hidden="true">
+          <div class="split-knob">◄ ►</div>
+        </div>
+      </div>
+      <div class="fs-modal-foot">
+        <span id="fs-split-caption">Drag handle or use Left/Right arrow keys to compare any two plates across the book.</span>
+        <span class="split-pct-readout" id="fs-split-pct">50% / 50%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div class="palette-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+    <div class="palette-card">
+      <div class="palette-input-row">
+        <span class="palette-icon">⌕</span>
+        <input id="palette-input" class="palette-input" type="search" placeholder="Jump to any of 68 terms, 14 fixes, 17 chapters, Playbook, Genre Bibles, or Saved Guides..." autocomplete="off" />
+        <button type="button" class="saved-guide-btn" data-close-palette>ESC</button>
+      </div>
+      <div class="palette-results" id="palette-results"></div>
+      <div class="palette-foot">
+        <span>↑↓ Navigate · Enter Open · Esc Close</span>
+        <span>Shortcut: Ctrl+K or /</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security, Privacy & License Notes Modal -->
+  <div class="palette-backdrop" id="security-modal" role="dialog" aria-modal="true" aria-label="Security, Privacy and License Notes">
+    <div class="security-card">
+      <div class="drawer-head">
+        <h2>Security, Privacy &amp; License Notes</h2>
+        <button type="button" class="drawer-close" data-close-security aria-label="Close">×</button>
+      </div>
+      <div class="security-body">
+        <p style="margin-top:0;">How this guide handles networking, local files, AI example images, and reuse:</p>
+        <ul class="security-list">
+          <li><strong>Zero Outbound Requests:</strong> No analytics, no trackers, no third-party script CDNs, and no remote web fonts—Inter, Newsreader, and JetBrains Mono are bundled locally inside <code>fonts/</code> (SIL Open Font License) so the entire guide works 100% offline.</li>
+          <li><strong>Static Vanilla JS &amp; Strict CSP:</strong> Zero npm runtime dependencies, zero <code>eval()</code>, and a Content-Security-Policy locking <code>default-src 'self'</code>, <code>script-src 'self'</code>, <code>font-src 'self'</code>, and <code>connect-src 'self'</code>.</li>
+          <li><strong>Local-Only Persistence:</strong> Saved style guides and starred terms stay in your browser's <code>localStorage</code> with schema validation and HTML escaping.</li>
+          <li><strong>Local Preview Server Safeguards:</strong> <code>serve.ps1</code> binds only to <code>127.0.0.1</code> / <code>localhost</code>, sends <code>X-Frame-Options: DENY</code> and <code>X-Content-Type-Options: nosniff</code>, blocks dotfiles and script extensions, validates <code>%PDF-</code> headers, and requires same-origin headers (<code>Origin</code>, <code>Sec-Fetch-Site: same-origin</code>, and <code>X-VPG-Local: 1</code>) on <code>POST /save-pdf</code> so other open websites cannot write to your folder.</li>
+          <li><strong>Checksums (<code>SHA256SUMS.txt</code>):</strong> Useful for spotting accidental file corruption—or verifying authenticity <em>only</em> when compared against a hash published separately from the download archive (such as a release page).</li>
+          <li><strong>Visual Examples &amp; License:</strong> The 25 plates labeled <em>AI Example</em> are AI-generated examples showing what each prompt produces; all other plates are live WebGL shaders. Guide text and media are licensed under <strong>CC BY 4.0</strong>; app code is licensed under the <strong>MIT License</strong> (see <code>LICENSE</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox & Toast -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <div id="lightbox-stage"></div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+  <div class="pdf-ready-banner" id="pdf-ready-banner" role="status">
+    <span id="pdf-ready-text">PDF exported!</span>
+    <a id="pdf-ready-link" href="#" target="_blank" rel="noopener">Open PDF</a>
+    <button type="button" class="pdf-ready-close" id="pdf-ready-close" aria-label="Dismiss">×</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="engine-prompts.js"></script>
+  <script src="blender-prompts.js"></script>
+  <script src="modding-data.js"></script>
+  <script src="expansion-data.js"></script>
+  <script src="shaders.js"></script>
+  <script src="expansion-shaders.js"></script>
+  <script src="pdf-export.js"></script>
+  <script src="app.js"></script>
+  <script src="playground.js"></script>
+</body>
+</html>
