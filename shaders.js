@@ -13,7 +13,11 @@
   `;
 
   const COMMON_GLSL = `
-    precision highp float;
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+    #else
+      precision mediump float;
+    #endif
     varying vec2 vUv;
     uniform vec2 uRes;
 
@@ -2911,7 +2915,11 @@
 
     const vs = compileShader(ctx, ctx.VERTEX_SHADER, VERT_SRC);
     const fs = compileShader(ctx, ctx.FRAGMENT_SHADER, COMMON_GLSL + body);
-    if (!vs || !fs) return null;
+    if (!vs || !fs) {
+      if (vs) ctx.deleteShader(vs);
+      if (fs) ctx.deleteShader(fs);
+      return null;
+    }
 
     const prog = ctx.createProgram();
     ctx.attachShader(prog, vs);
@@ -2919,6 +2927,9 @@
     ctx.linkProgram(prog);
     if (!ctx.getProgramParameter(prog, ctx.LINK_STATUS)) {
       console.error("Program link error:", ctx.getProgramInfoLog(prog));
+      ctx.deleteProgram(prog);
+      ctx.deleteShader(vs);
+      ctx.deleteShader(fs);
       return null;
     }
 

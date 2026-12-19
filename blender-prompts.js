@@ -137,7 +137,7 @@
 
     // Chapter 12 — Performance & Optimization
     "gpu-instancing":
-      "In Blender, ALWAYS instance repeated props, trees, bolts, and architectural modules using `Alt+D` (Linked Duplicates), Collection Instances, or Geometry Nodes `Instance on Points` (never `Shift+D` full mesh copies!), driving per-instance tint/wear via `Object Info → Random` so scenes with 50,000 trees use minimal RAM and render effortlessly.",
+      "In Blender, ALWAYS instance repeated props, trees, bolts, and architectural modules using `Alt+D` (Linked Duplicates), Collection Instances, or Geometry Nodes `Instance on Points` (never `Shift+D` full mesh copies!), driving per-instance tint/wear via `Object Info → Random` so scenes with 50,000 trees use minimal RAM and render smoothly.",
     "lod-impostors":
       "In Blender, build clean multi-tier game-ready LOD meshes non-destructively using stacked `Decimate` (`Collapse` preserving UV seams and silhouette) modifiers exported as `_LOD0`, `_LOD1`, `_LOD2` collections—and use `Simplify → Viewport Max Subdivision` while working in heavy scenes.",
     "occlusion-culling":

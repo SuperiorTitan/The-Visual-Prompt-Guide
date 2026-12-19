@@ -82,7 +82,7 @@ window.ENGINE_PROMPTS = {
     roblox:
       "In Roblox Studio (LightingStyle = Realistic), mount a large thin rectangular Part overhead-left with a SurfaceLight on its bottom face (Brightness = 2.6, Angle = 110, Range = 20, Shadows = true) plus a dim white Neon softbox face so the glossy burgundy sphere catches a wide rectangular reflection and broad soft falloff.",
     godot:
-      "In Godot 4, emulate a studio softbox Area Light by placing an Area/rectangular SpotLight3D with large light_size = 1.4 and high shadow_blur = 3.5 paired with an unshaded white emissive softbox QuadMesh overhead-left (visible in SDFGI/SSR) so the glossy sphere shows a crisp rectangular highlight and buttery soft shadow.",
+      "In Godot 4, emulate a studio softbox Area Light using a SpotLight3D with large light_size = 1.4 and high shadow_blur = 3.5 paired with an unshaded white emissive softbox QuadMesh overhead-left (visible in SDFGI/SSR) so the glossy sphere shows a crisp rectangular highlight and buttery soft shadow.",
     unreal:
       "In Unreal Engine 5, replace the spotlight with a RectLight (Source Width 180cm, Source Height 110cm, Barn Door Angle 88°) positioned overhead-left so the glossy burgundy sphere reflects a crisp curved rectangle and casts a buttery feathered area shadow.",
     unity:
@@ -420,7 +420,7 @@ window.ENGINE_PROMPTS = {
     godot:
       "In Godot 4, enable `Environment.glow_enabled = true` with `glow_hdr_threshold = 1.15`, `glow_intensity = 0.35`, `glow_bloom = 0.12`, `glow_blend_mode = GLOW_BLEND_MODE_SCREEN` (and an optional custom red-orange screen-space halation shader around extreme highlights).",
     unreal:
-      "In Unreal Engine 5, configure `PostProcessVolume → Bloom` in `Convolution` or `Standard` mode (`Threshold = 1.2`, `Intensity = 0.45`) and layer a subtle red-orange highlight edge tint in a Post-Process Material for authentic 35mm Cinestill halation.",
+      "In Unreal Engine 5, configure `PostProcessVolume → Bloom` in `Convolution` or `Standard` mode (`Threshold = 1.2`, `Intensity = 0.45`) and layer a subtle red-orange highlight edge tint in a Post-Process Material for authentic 35mm CineStill halation.",
     unity:
       "In Unity URP/HDRP, add a Volume `Bloom` override (`Threshold = 1.15`, `Intensity = 0.38`, `Scatter = 0.68`, `High Quality Filtering = true`) so only HDR emissives glow cleanly, optionally paired with a warm red-orange halation shader pass.",
     threejs:

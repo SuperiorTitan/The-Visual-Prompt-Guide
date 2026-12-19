@@ -1,16 +1,18 @@
-# The Visual Prompt Guide
+# The Prompt Guide: Visuals & Game Dev
 
-An offline-first, interactive visual and game-development prompt reference covering **68 illustrated terms**, **3 side-by-side comparisons**, **14 symptom-to-fix diagnostics**, and **6 workflow templates**—with every prompt synced live across **6 engines** (**Roblox Studio**, **Godot 4**, **Unreal Engine 5**, **Unity**, **Blender**, and **Three.js / WebGL**) plus AI image generation.
+*Vol. 01 · The Prompt Guide Series (SuperiorTitan)*
 
-![The Visual Prompt Guide](og-cover.jpg)
+An offline-first, interactive visual and game-development prompt reference covering **100+ illustrated terms (113 total)**, **3 side-by-side comparisons**, **14 symptom-to-fix diagnostics**, and **6 workflow templates**—with every prompt synced live across **6 engines** (**Roblox Studio**, **Godot 4**, **Unreal Engine 5**, **Unity**, **Blender**, and **Three.js / WebGL**) plus AI image generation.
+
+![The Prompt Guide: Visuals & Game Dev](og-cover.jpg)
 
 ## What's Inside
 
-- **5 Production Acts · 17 Chapters · 68 Terms** ordered the way games are actually built:
-  1. **Act I — Foundations & Feel:** Clean architecture / FSMs, F3 debug overlays, surgical bug fixing, versioned saves, art direction & VFX, atmosphere, game feel & juice, cameras, level metrics & enemy AI
+- **5 Production Acts · 20 Chapters · 100+ Terms (113 total)** ordered the way games are actually built:
+  1. **Act I — Foundations, Art Styles, Game Feel, AI, Genres, Progression & Encounters:** Clean architecture / FSMs, F3 debug overlays, surgical bug fixing, versioned saves, **8 Art Styles & VFX**, atmosphere, **game feel, juice & weapon craft**, cameras, level metrics, enemy AI, **24 core game genres** (FPS, Boomer & Arena, Tactical One-Life, Hero Shooters, Looter Shooter, Battle Royale, MOBA, Linear Story Campaigns & Immersive Sims, Horror, RPGs, Survival/Roguelike, Open World, Platformer, Fighting & 3D Arena Brawlers, Flight, Superhero, Racing, Sports, RTS, Cozy, Cards, Stealth & Party), **Onboarding, Class Systems & Subclasses, XP Curves, Weapon Attachments, Main/Side Quests & Wayfinding, Inventory & Storage Systems & Living Economies**, plus **Multi-Phase Bosses & 3-Player Dungeons, Large-Group Raids & World Bosses, Fair Loot Drops, Player-First Earned Rewards & Small/Large Easter Eggs**
   2. **Act II — Characters, Materials & Water:** Animation principles, blend trees, procedural IK, spring physics, PBR roughness wear, SSS, anisotropy, iridescence, Fresnel, puddles, refraction & ray-traced reflections
   3. **Act III — Lighting, Audio & UI:** Global illumination, HDRI/IBL, practical neon, god rays, AO, contact shadows, chiaroscuro, caustics, 3D spatial audio, wall occlusion, adaptive music, layered foley, responsive HUDs, unified input, colorblind clarity & accessibility
-  4. **Act IV — Multiplayer & Game Modes:** PvP server authority & lag compensation, Co-Op/PvE scaling & revives, PvEvP extraction loops, and match lifecycle FSMs
+  4. **Act IV — Multiplayer, Social Hubs, Live Events & Game Modes:** PvP server authority & lag compensation, Co-Op/PvE scaling & revives, PvEvP extraction loops, match lifecycle FSMs, **Ranked MMR ladders (Copper–Diamond) with Peak-Rank earned prestige rewards**, **Community Hubs, Friends Lists & Social Systems**, **Community Events & Seasonal Festivals**, and **Major Updates, Patch Safety & Fair DLC Expansions**
   5. **Act V — Optics, Performance & Modding:** ACES/AgX color grading, bokeh, bloom & halation, anamorphic flares, anisotropic filtering, MSAA/FXAA/TAA, DLSS/FSR/XeSS, GPU instancing, LODs, occlusion culling, ORM atlasing & safe sandboxed modding
 - **Interactive Tools:**
   - **6-Engine Live Switcher** (bottom bar) — rewrites every card, diagnostic fix, workflow template, and PDF export to your chosen engine
@@ -19,7 +21,7 @@ An offline-first, interactive visual and game-development prompt reference cover
   - **Interactive Before/After Split Sliders** + **Full-Screen Split Inspector** (compare any 2 terms)
   - **6-Engine Rosetta Stone** — side-by-side property & API translator
   - **Live Prompt Builder** — stack terms, check conflicts/synergies, save project style guides locally, and export Markdown (`.md`)
-  - **Client-Side 42-Page PDF Exporter** — generates an engine-specific PDF right in the browser with zero external services
+  - **Client-Side Multi-Page PDF Exporter** — generates a complete engine-specific PDF right in the browser with zero external services
 
 ## Running Locally (100% Offline)
 
@@ -51,8 +53,8 @@ Then open **http://localhost:4173/**.
 
 ## License
 
-Dual-licensed for free sharing, self-hosting, and adaptation (see [LICENSE](LICENSE)):
+Free to read and share non-commercially; commercial rights reserved by SuperiorTitan (see [LICENSE](LICENSE)):
 
-- **Guide text, prompts, diagrams & example plates (`images/`):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Web application, shaders & scripts (`.html`, `.css`, `.js`, `.ps1`):** [MIT License](LICENSE)
+- **Guide text, editorial compilation, prompts, diagrams & example plates (`images/`):** [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+- **Static viewer scripts & shaders (`app.js`, `playground.js`, `pdf-export.js`, `shaders.js`, `serve.ps1`):** [MIT License](LICENSE)
 - **Bundled local fonts (`fonts/` — Inter, Newsreader, JetBrains Mono):** [SIL Open Font License 1.1](https://openfontlicense.org)

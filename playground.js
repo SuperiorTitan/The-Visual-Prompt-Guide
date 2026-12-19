@@ -13,7 +13,11 @@
   `;
 
   const FRAG = `
-    precision highp float;
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+    #else
+      precision mediump float;
+    #endif
     varying vec2 vUv;
     uniform vec2 uRes;
     uniform float uRoughness;
@@ -319,8 +323,8 @@
     }
 
     const engineTemplates = {
-      roblox: `In Roblox Studio (Unified Lighting: LightingStyle = Realistic, PrioritizeLightingQuality = true), apply a SurfaceAppearance with Roughness=${rVal} and Metalness=${mVal} (${d.matDesc}), set key lighting warmth to ${d.tempK}K with ${d.rimDesc}, configure Atmosphere Density=${(params.fog * 0.45).toFixed(2)}, DepthOfFieldEffect targeting f/${d.fStop} bokeh blur, and ${params.aces ? "ColorCorrectionEffect filmic highlight balance" : "raw high-contrast linear clip"}.`,
-      godot: `In Godot 4 (Forward+), configure StandardMaterial3D with roughness=${rVal} and metallic=${mVal}, light with a ${d.tempK}K DirectionalLight3D + ${d.rimDesc}, set WorldEnvironment volumetric_fog_density=${(params.fog * 0.08).toFixed(3)}, CameraAttributesPractical f/${d.fStop} DOF blur, and tonemap_mode=${params.aces ? "TONE_MAPPER_ACES" : "TONE_MAPPER_LINEAR"}.`,
+      roblox: `In Roblox Studio (Unified Lighting: LightingStyle = Realistic, PrioritizeLightingQuality = true), apply a SurfaceAppearance with a RoughnessMap (~${rVal} grayscale) and MetalnessMap (~${mVal} grayscale) (${d.matDesc}), set key lighting warmth to ${d.tempK}K with ${d.rimDesc}, configure Atmosphere Density=${(params.fog * 0.45).toFixed(2)}, DepthOfFieldEffect targeting f/${d.fStop} bokeh blur, and ${params.aces ? "ColorCorrectionEffect filmic highlight balance" : "raw high-contrast linear clip"}.`,
+      godot: `In Godot 4 (Forward+), configure StandardMaterial3D with roughness=${rVal} and metallic=${mVal}, light with a ${d.tempK}K DirectionalLight3D + ${d.rimDesc}, set WorldEnvironment volumetric_fog_density=${(params.fog * 0.08).toFixed(3)}, CameraAttributesPhysical exposure_aperture=${d.fStop} DOF blur (or CameraAttributesPractical dof_blur_amount), and tonemap_mode=${params.aces ? "Environment.TONE_MAPPER_AGX (Godot 4.4+) or Environment.TONE_MAPPER_ACES" : "Environment.TONE_MAPPER_LINEAR"}.`,
       unreal: `In Unreal Engine 5 (Lumen), drive the Hero Material with Roughness=${rVal} and Metallic=${mVal}, set Key Light temperature to ${d.tempK}K + ${d.rimDesc}, configure ExponentialHeightFog Volumetric Fog density ${(params.fog * 0.05).toFixed(3)}, CineCameraComponent aperture f/${d.fStop}, and PostProcessVolume ${params.aces ? "ACES Filmic Tonemapper" : "linear tone curve"}.`,
       unity: `In Unity (URP/HDRP Linear), set Lit Material Smoothness=${(1 - params.roughness).toFixed(2)} and Metallic=${mVal}, light at ${d.tempK}K with ${d.rimDesc}, set Fog density ${(params.fog * 0.04).toFixed(3)}, Volume Depth of Field f/${d.fStop}, and Volume Tonemapping = ${params.aces ? "ACES" : "None (Linear)"}.`,
       blender: `In Blender (Cycles / EEVEE), set Principled BSDF Roughness=${rVal} and Metallic=${mVal}, key Area Light at ${d.tempK}K + ${d.rimDesc}, World Principled Volume density ${(params.fog * 0.06).toFixed(3)}, Camera Depth of Field F-Stop=${d.fStop}, and Color Management View Transform = ${params.aces ? "AgX (Medium High Contrast)" : "Standard (Linear Clip)"}.`,
@@ -331,7 +335,7 @@
 
   function getSuggestedTermsFromParams() {
     const terms = ["pbr-roughness-wear"];
-    if (params.rim >= 0.4) terms.push("rim-lighting");
+    if (params.rim >= 0.4) terms.push("fresnel-effect");
     if (params.fog >= 0.35) terms.push("volumetric-lighting");
     if (params.bokeh >= 0.45) terms.push("shallow-dof-bokeh");
     if (params.warmth >= 0.65) terms.push("golden-hour");

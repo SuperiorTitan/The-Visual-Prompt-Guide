@@ -90,7 +90,9 @@
       ? guides.map((g) => sanitizeGuideEntry(g, validIds)).filter(Boolean).slice(0, 40)
       : [];
     const stars = safeStorageGet(STORAGE_STARRED_KEY, []);
-    state.starred = Array.isArray(stars) ? Array.from(new Set(stars.filter((id) => validIds.has(id)))).slice(0, 100) : [];
+    state.starred = Array.isArray(stars)
+      ? Array.from(new Set(stars.filter((id) => validIds.has(id)))).slice(0, Math.max(DATA.terms.length, 500))
+      : [];
 
     const draft = safeStorageGet(STORAGE_DRAFT_KEY, null);
     if (draft && typeof draft === "object") {
@@ -200,7 +202,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function formatProse(str) {
@@ -213,7 +216,7 @@
     });
     return safe
       .replace(/\*\*([^\s*](?:[^*]*[^\s*])?)\*\*/g, "<strong>$1</strong>")
-      .replace(/(^|[\s([{"'—–-])\*([^\s*=](?:[^*]*[^\s*])?)\*(?=$|[\s.,;:!?)\]}"'—–-])/g, "$1<em>$2</em>")
+      .replace(/(^|[\s([{"'—–-]|&#39;|&quot;)\*([^\s*=](?:[^*]*[^\s*])?)\*(?=$|[\s.,;:!?)\]}"'—–-]|&#39;|&quot;)/g, "$1<em>$2</em>")
       .replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)]);
   }
 
@@ -452,7 +455,7 @@
         return `
         <article class="trouble-card">
           <h3 class="trouble-symptom">“${esc(item.symptom)}”</h3>
-          <p class="trouble-cause"><strong>Why it happens:</strong> ${esc(item.cause)}</p>
+          <p class="trouble-cause"><strong>Why it happens:</strong> ${formatProse(item.cause)}</p>
           <p class="trouble-fix"><strong>Instant Fix:</strong> ${formatProse(item.quickFix)}</p>
           <div class="trouble-links">${links}</div>
           <div class="prompt-workbench" style="margin-top:4px;">
@@ -756,6 +759,30 @@
   }
 
   // 5. Render Glossary Chapters & All Term Cards
+  function renderPairsRow(t) {
+    const ids = (t.pairsWith || []).filter(Boolean);
+    if (!ids.length) return "";
+    const pills = ids
+      .map((pid) => {
+        const pt = DATA.terms.find((x) => x.id === pid);
+        if (!pt) return "";
+        const shortName = pt.title.split("(")[0].trim();
+        return `<a class="pair-chip" href="#term-${esc(pt.id)}" data-jump-term="${esc(pt.id)}" title="Jump to #${esc(pt.num)} ${esc(pt.title)}"><span class="pair-chip-num">#${esc(pt.num)}</span>${esc(shortName)}</a>`;
+      })
+      .filter(Boolean)
+      .join("");
+    if (!pills) return "";
+    const comboIds = [t.id, ...ids].join(",");
+    return `
+      <div class="pairs-well-row" aria-label="Pairs well with">
+        <span class="pairs-label">Pairs Well With</span>
+        <div class="pairs-chips">
+          ${pills}
+          <button type="button" class="pair-stack-btn" data-stack-combo="${esc(comboIds)}" title="Add this term and its paired companions to the Prompt Builder">+ Stack Combo</button>
+        </div>
+      </div>`;
+  }
+
   function renderGlossary() {
     const root = document.getElementById("glossary-root");
     const q = state.search.trim().toLowerCase();
@@ -815,7 +842,13 @@
             const inBuilder = state.shortlist.includes(t.id);
             const paras = t.inDepth
               .split("\n\n")
-              .map((p) => `<p>${formatProse(p)}</p>`)
+              .map((p) => {
+                const lines = p.split("\n").map((l) => l.trim()).filter(Boolean);
+                if (lines.length > 0 && lines.every((l) => l.startsWith("- "))) {
+                  return `<ul class="term-bullets">${lines.map((l) => `<li>${formatProse(l.slice(2))}</li>`).join("")}</ul>`;
+                }
+                return `<p>${formatProse(p)}</p>`;
+              })
               .join("");
 
             const engPrompt = getEnginePrompt(t.id, state.activeEngine, t.gameDevPrompt);
@@ -865,6 +898,8 @@
                     ${formatProse(t.proTip)}
                   </div>
                 </div>
+
+                ${renderPairsRow(t)}
 
                 <div class="prompt-workbench">
                   <div class="prompt-tabs">
@@ -1041,7 +1076,12 @@
       .map((id) => DATA.terms.find((t) => t.id === id))
       .filter(Boolean);
     const dateStr = new Date().toISOString().slice(0, 10);
-    const modeLabel = cfg.mode === "image" ? "AI Image / Concept Art" : `AI Game Dev (${eng.name})`;
+    const modeLabel =
+      cfg.mode === "image"
+        ? "AI Image / Concept Art"
+        : cfg.mode === "agentspec"
+          ? `AI Coding Agent Spec (${eng.name})`
+          : `AI Game Dev (${eng.name})`;
     const masterPrompt = buildMasterPromptFor(cfg);
 
     const lines = [
@@ -1160,7 +1200,7 @@
       .map((g) => {
         const eng = getEngineObj(g.engine);
         const isActive = g.id === state.activeGuideId;
-        const modeTag = g.mode === "image" ? "AI Image" : eng.short;
+        const modeTag = g.mode === "image" ? "AI Image" : g.mode === "agentspec" ? `${eng.short} Spec` : eng.short;
         return `
         <div class="saved-guide-item ${isActive ? "active" : ""}">
           <div class="saved-guide-top">
@@ -1226,7 +1266,7 @@
     if (!g) return;
     state.activeGuideId = g.id;
     state.guideName = g.name;
-    state.builderMode = g.mode === "image" ? "image" : "gamedev";
+    state.builderMode = g.mode === "image" || g.mode === "agentspec" ? g.mode : "gamedev";
     state.builderEngine = ENGINES.some((e) => e.id === g.engine) ? g.engine : "roblox";
     state.builderSubject = g.subject || "";
     state.builderNotes = g.notes || "";
@@ -1458,7 +1498,11 @@
         document.querySelectorAll("[data-cover-plate]").forEach((b) => b.classList.toggle("active", b === covBtn));
         if (plate === "cinema") {
           const url = STUDIO.renderSingleShader("cover_cinema_hero", 1280, 800);
-          frame.innerHTML = `<img src="${url}" alt="Raymarched cinema portal & crystal cover" />`;
+          if (url) {
+            frame.innerHTML = `<img src="${url}" alt="Raymarched cinema portal & crystal cover" />`;
+          } else {
+            frame.innerHTML = `<img src="og-cover.jpg" alt="The Prompt Guide: Visuals & Game Dev cover" />`;
+          }
         } else if (plate === "cathedral") {
           frame.innerHTML = `<img src="images/term_02_volumetric.jpg" alt="Cathedral volumetric sunlight beams" style="object-position:center 42%;" />`;
         } else if (plate === "alpine") {
@@ -1613,6 +1657,51 @@
         return;
       }
 
+      // Jump directly to a paired term (resetting active filter if needed) + highlight flash
+      const pairJump = e.target.closest("[data-jump-term]");
+      if (pairJump) {
+        e.preventDefault();
+        const tid = pairJump.getAttribute("data-jump-term");
+        let targetEl = document.getElementById(`term-${tid}`);
+        if (!targetEl) {
+          state.activeChapter = "all";
+          state.search = "";
+          const searchEl = document.getElementById("glossary-search");
+          if (searchEl) searchEl.value = "";
+          renderChapterPills();
+          renderGlossary();
+          targetEl = document.getElementById(`term-${tid}`);
+        }
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          targetEl.classList.remove("term-card-flash");
+          void targetEl.offsetWidth;
+          targetEl.classList.add("term-card-flash");
+          setTimeout(() => targetEl.classList.remove("term-card-flash"), 1600);
+        }
+        return;
+      }
+
+      // Stack term + its paired companions into Prompt Builder in one click
+      const stackBtn = e.target.closest("[data-stack-combo]");
+      if (stackBtn) {
+        const comboIds = (stackBtn.getAttribute("data-stack-combo") || "").split(",").filter(Boolean);
+        let added = 0;
+        comboIds.forEach((cid) => {
+          if (!state.shortlist.includes(cid)) {
+            state.shortlist.push(cid);
+            added++;
+            document.querySelectorAll(`[data-toggle-builder="${cid}"]`).forEach((btn) => {
+              btn.classList.add("in-builder");
+              btn.textContent = "✓ In Prompt Builder";
+            });
+          }
+        });
+        renderBuilder();
+        showToast(added > 0 ? `Stacked ${added} paired term${added === 1 ? "" : "s"} into Prompt Builder` : "All paired terms are already in Prompt Builder");
+        return;
+      }
+
       // Toggle builder shortlist
       const toggleBtn = e.target.closest("[data-toggle-builder]");
       if (toggleBtn) {
@@ -1646,6 +1735,8 @@
 
       // Real Client-Side Editorial PDF Export (works inside embedded webviews + desktop browsers!)
       if (e.target.closest("[data-print-pdf]")) {
+        if (state.isExportingPdf) return;
+        state.isExportingPdf = true;
         const prevChapter = state.activeChapter;
         const prevSearch = state.search;
         const hadFilter = prevChapter !== "all" || Boolean(prevSearch);
@@ -1658,41 +1749,45 @@
         }
 
         const runExport = async () => {
-          if (hadFilter) {
-            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-          }
-          if (window.PDF_EXPORTER) {
-            try {
-              const res = await window.PDF_EXPORTER.exportCurrent(state.activeEngine, (msg) => showToast(msg));
-              const banner = document.getElementById("pdf-ready-banner");
-              const txt = document.getElementById("pdf-ready-text");
-              const lnk = document.getElementById("pdf-ready-link");
-              if (banner && txt && lnk) {
-                txt.textContent = `Saved ${res.filename} (${res.sizeKB} KB · ${res.engName})`;
-                if (res.savedServerUrl) {
-                  lnk.href = res.savedServerUrl;
-                  lnk.style.display = "inline-block";
-                } else {
-                  lnk.style.display = "none";
-                }
-                banner.classList.add("show");
-              }
-              showToast(`Exported ${res.filename} (${res.sizeKB} KB)!`);
-            } catch (err) {
-              console.error("PDF export failed:", err);
-              showToast("PDF export error — trying browser print fallback");
-              window.print();
-            } finally {
-              if (hadFilter) {
-                state.activeChapter = prevChapter;
-                state.search = prevSearch;
-                document.getElementById("glossary-search").value = prevSearch;
-                renderChapterPills();
-                renderGlossary();
-              }
+          try {
+            if (hadFilter) {
+              await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
             }
-          } else {
-            window.print();
+            if (window.PDF_EXPORTER) {
+              try {
+                const res = await window.PDF_EXPORTER.exportCurrent(state.activeEngine, (msg) => showToast(msg));
+                const banner = document.getElementById("pdf-ready-banner");
+                const txt = document.getElementById("pdf-ready-text");
+                const lnk = document.getElementById("pdf-ready-link");
+                if (banner && txt && lnk) {
+                  txt.textContent = `Saved ${res.filename} (${res.sizeKB} KB · ${res.engName})`;
+                  if (res.savedServerUrl) {
+                    lnk.href = res.savedServerUrl;
+                    lnk.style.display = "inline-block";
+                  } else {
+                    lnk.style.display = "none";
+                  }
+                  banner.classList.add("show");
+                }
+                showToast(`Exported ${res.filename} (${res.sizeKB} KB)!`);
+              } catch (err) {
+                console.error("PDF export failed:", err);
+                showToast("PDF export error — trying browser print fallback");
+                window.print();
+              } finally {
+                if (hadFilter) {
+                  state.activeChapter = prevChapter;
+                  state.search = prevSearch;
+                  document.getElementById("glossary-search").value = prevSearch;
+                  renderChapterPills();
+                  renderGlossary();
+                }
+              }
+            } else {
+              window.print();
+            }
+          } finally {
+            state.isExportingPdf = false;
           }
         };
         runExport();
@@ -1855,6 +1950,10 @@
     document.getElementById("builder-guide-name").addEventListener("input", (e) => {
       state.guideName = e.target.value;
       persistDraft();
+      if (state.builderMode === "agentspec") {
+        const out = document.getElementById("master-prompt-output");
+        if (out) out.textContent = buildMasterPrompt();
+      }
     });
 
     document.getElementById("guide-save-btn").addEventListener("click", () => {
@@ -1878,6 +1977,10 @@
     document.getElementById("builder-notes").addEventListener("input", (e) => {
       state.builderNotes = e.target.value;
       persistDraft();
+      if (state.builderMode === "agentspec") {
+        const out = document.getElementById("master-prompt-output");
+        if (out) out.textContent = buildMasterPrompt();
+      }
     });
 
     document.getElementById("builder-engine").addEventListener("change", (e) => {

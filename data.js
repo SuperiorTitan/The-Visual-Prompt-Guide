@@ -952,7 +952,7 @@ window.GUIDE_DATA = {
       proTip: "Prompt for 'subtle HDR bloom and warm 35mm film halation around glowing lights' to add instant nostalgic warmth without turning the whole image hazy.",
       trySnippet: "soft luminous HDR bloom and warm crimson-orange 35mm film halation around glowing bright edges",
       imagePrompt:
-        "Atmospheric twilight photograph of [SUBJECT] shot on 35mm Cinestill-style film, bright practical lights radiating soft luminous bloom accompanied by subtle warm crimson-orange film halation halos along intense high-contrast light edges, rich shadow grain, nostalgic cinema glow.",
+        "Atmospheric twilight photograph of [SUBJECT] shot on 35mm CineStill-style film, bright practical lights radiating soft luminous bloom accompanied by subtle warm crimson-orange film halation halos along intense high-contrast light edges, rich shadow grain, nostalgic cinema glow.",
       gameDevPrompt:
         "Configure physically plausible HDR Bloom + subtle Halation in [SCENE]: use a multi-mip downsample/upsample Kawase Bloom pass with luminance threshold >= 1.15 and low scatter intensity (0.25–0.40) so only true HDR emissives and sun speculars glow; optionally add a secondary warm red-orange (`#FF3B1F`) tighter blur ring around extreme highlights to emulate 35mm halation.",
       builderTokenImage: "subtle luminous HDR bloom and warm 35mm film halation glowing softly around bright light edges",
@@ -1011,7 +1011,7 @@ window.GUIDE_DATA = {
       num: "26",
       chapterId: "stylization",
       categoryTag: "STYLIZED CRAFT",
-      title: "Painterly Stylized PBR (Arcane-Style)",
+      title: "Painterly Stylized PBR & Brushwork",
       image: "",
       visualId: "term_26_painterly",
       visualType: "shader",
@@ -1309,7 +1309,7 @@ window.GUIDE_DATA = {
       gameDevPrompt:
         "Implement a GDC-style Trauma Camera Shake & Recoil system: maintain a clamped `trauma` value `[0..1]` decaying over time, compute `shake = trauma * trauma`, sample smooth Perlin/simplex noise to offset camera pitch/yaw/roll (plus subtle directional FOV kick and distance-attenuated explosion impulse), and include a 0–100% accessibility multiplier.",
       builderTokenImage: "visceral explosive camera punch with subtle rotational motion energy and crisp peripheral impact focus",
-      builderTokenGame: "Quadratic Trauma Camera Shake (`shake = trauma²` driving smooth Perlin pitch/yaw/roll + FOV recoil kick + accessibility intensity slider)"
+      builderTokenGame: "Quadratic Trauma Camera Shake (shake = trauma² driving smooth Perlin pitch/yaw/roll + FOV recoil kick + accessibility intensity slider)"
     },
     {
       id: "coyote-time-buffering",

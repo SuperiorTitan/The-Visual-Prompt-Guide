@@ -86,7 +86,7 @@ try {
         $localToken = $req.Headers["X-VPG-Local"]
         $allowedOrigins = @("http://localhost:$Port", "http://127.0.0.1:$Port")
         $originOk = ($origin -and ($allowedOrigins -contains $origin.TrimEnd('/')))
-        $fetchOk = ([string]::IsNullOrEmpty($secFetchSite) -or $secFetchSite -eq "same-origin")
+        $fetchOk = ($secFetchSite -eq "same-origin")
         $tokenOk = ($localToken -eq "1")
         if (-not ($originOk -and $fetchOk -and $tokenOk)) {
           Send-Json $res 403 "{`"ok`":false,`"error`":`"Cross-origin PDF writes are blocked`"}"
@@ -99,10 +99,12 @@ try {
         }
 
         $rawName = $req.QueryString["name"]
-        if ([string]::IsNullOrWhiteSpace($rawName)) { $rawName = "The-Visual-Prompt-Guide.pdf" }
-        $safeName = [System.IO.Path]::GetFileName($rawName) -replace '[^a-zA-Z0-9._-]', ''
-        if ([string]::IsNullOrWhiteSpace($safeName)) { $safeName = "The-Visual-Prompt-Guide.pdf" }
-        if (-not $safeName.EndsWith(".pdf", [System.StringComparison]::OrdinalIgnoreCase)) { $safeName += ".pdf" }
+        if ([string]::IsNullOrWhiteSpace($rawName)) { $rawName = "The-Prompt-Guide-Visuals.pdf" }
+        $safeName = [System.IO.Path]::GetFileName($rawName).Trim()
+        if ($safeName -notmatch '^(The-Prompt-Guide-Visuals|The-Visual-Prompt-Guide)(-[a-zA-Z0-9]{1,20})?\.pdf$') {
+          Send-Json $res 400 "{`"ok`":false,`"error`":`"Invalid PDF filename`"}"
+          continue
+        }
 
         $ms = New-Object System.IO.MemoryStream
         $tooLarge = $false
@@ -149,15 +151,17 @@ try {
 
       $reqPath = $absPath.TrimStart("/")
       if ([string]::IsNullOrWhiteSpace($reqPath)) { $reqPath = "index.html" }
-      $full = [System.IO.Path]::GetFullPath((Join-Path $rootFull $reqPath))
-      $ext = [System.IO.Path]::GetExtension($full).ToLowerInvariant()
-      $hasDotSegment = $reqPath -match '(^|[\\/])\.'
-      $blockedExt = ($ext -eq ".ps1" -or $ext -eq ".bat" -or $ext -eq ".cmd" -or $ext -eq ".sh")
+      # Block Windows NTFS Alternate Data Streams (e.g. serve.ps1::$DATA), drive letters, wildcards, and dotfiles
+      $hasUnsafeChars = ($reqPath.Contains(":") -or $reqPath.Contains("*") -or $reqPath.Contains("?"))
+      $hasDotSegment = ($reqPath -match '(^|[\\/])\.')
+      $full = if (-not $hasUnsafeChars) { [System.IO.Path]::GetFullPath((Join-Path $rootFull $reqPath)) } else { "" }
+      $ext = if ($full) { [System.IO.Path]::GetExtension($full).ToLowerInvariant() } else { "" }
+      $allowedExt = ($ext -and $mime.ContainsKey($ext))
 
       Add-SecurityHeaders $res
-      if (-not $blockedExt -and -not $hasDotSegment -and $full.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and (Test-Path $full -PathType Leaf)) {
+      if (-not $hasUnsafeChars -and -not $hasDotSegment -and $allowedExt -and $full.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $full -PathType Leaf)) {
         $res.StatusCode = 200
-        $res.ContentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { "application/octet-stream" }
+        $res.ContentType = $mime[$ext]
         $res.Headers["Cache-Control"] = "no-cache"
         $bytes = [System.IO.File]::ReadAllBytes($full)
         $res.ContentLength64 = $bytes.Length

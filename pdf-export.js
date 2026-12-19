@@ -1,4 +1,4 @@
-// The Visual Prompt Guide — Zero-Dependency Real PDF 1.4 Editorial Book Exporter
+// The Prompt Guide: Visuals & Game Dev (Vol. 01) — Zero-Dependency Real PDF 1.4 Editorial Book Exporter
 // Builds a real multi-page vector + embedded-JPEG PDF with selectable copy-paste text
 // customized to the user's currently selected engine (Roblox, Godot 4, Unreal 5, Unity, Blender, Three.js).
 // Works 100% offline AND inside embedded webviews where window.print() is suppressed!
@@ -322,7 +322,7 @@
 
   function addFooter(pdf, page, pageNum, totalLabel, engineName) {
     pdf.line(page, 42, 756, 570, 756, C.rule, 0.6);
-    pdf.text(page, "THE VISUAL PROMPT GUIDE  -  " + engineName.toUpperCase() + " EDITION", 42, 763, 7.5, "sansBold", C.soft);
+    pdf.text(page, "THE PROMPT GUIDE: VISUALS & GAME DEV  -  " + engineName.toUpperCase() + " EDITION", 42, 763, 7.5, "sansBold", C.soft);
     pdf.text(page, `Page ${pageNum}${totalLabel ? "  |  " + totalLabel : ""}`, 380, 763, 7.5, "sans", C.soft, "right", 190);
   }
 
@@ -347,8 +347,8 @@
 
     const chCount = DATA.chapters.length;
     const termCount = DATA.terms.length;
-    pdf.text(cover, `COMPLETE ${chCount}-CHAPTER  -  6-ENGINE + MP & MODDING EDITION`, 42, 68, 9, "sansBold", [0.72, 0.84, 0.77], "center", 528);
-    pdf.text(cover, "The Visual Prompt Guide", 42, 92, 34, "serifBold", C.white, "center", 528);
+    pdf.text(cover, `VOL. 01  -  THE PROMPT GUIDE SERIES  -  6-ENGINE + MP & MODDING EDITION`, 42, 68, 9, "sansBold", [0.72, 0.84, 0.77], "center", 528);
+    pdf.text(cover, "The Prompt Guide: Visuals & Game Dev", 42, 92, 26, "serifBold", C.white, "center", 528);
 
     // Embed Cover Hero canvas
     const coverEl = document.querySelector(".cover-hero-frame canvas, .cover-hero-frame img");
@@ -378,36 +378,54 @@
 
     pdf.line(cover, 72, 706, 540, 706, [0.22, 0.38, 0.30], 0.7);
     pdf.text(cover, `5 ACTS   -   ${chCount} CHAPTERS   -   ${termCount} ILLUSTRATED TERMS   -   MP & SAFE MODDING`, 42, 718, 8, "sansBold", [0.68, 0.81, 0.74], "center", 528);
-    pdf.text(cover, "Example photos are AI-generated examples; diagrams are procedural WebGL shaders.  |  CC BY 4.0 & MIT", 42, 736, 7.2, "sans", [0.58, 0.73, 0.65], "center", 528);
+    pdf.text(cover, "Example photos are AI-generated examples; diagrams are procedural WebGL shaders.  |  CC BY-NC-ND 4.0 & MIT", 42, 736, 7.2, "sans", [0.58, 0.73, 0.65], "center", 528);
 
     // ------------------------------------------------------------------
-    // PAGE 2: TABLE OF CONTENTS & 5-PART FORMULA (Compact 17-Chapter Fit)
+    // PAGE 2: TABLE OF CONTENTS & 5-PART FORMULA (2-Column 20-Chapter Fit)
     // ------------------------------------------------------------------
     let pageNum = 2;
     const troubleList = DATA.troubleshooting || [];
     const troublePages = Math.max(1, Math.ceil(troubleList.length / 5));
     const firstChapterPage = 3 + troublePages + DATA.comparisons.length;
 
-    const toc = pdf.newPage();
-    pdf.text(toc, "NAVIGATION & OVERVIEW", 42, 36, 8, "sansBold", C.forest);
-    pdf.text(toc, "Contents", 42, 50, 22, "serifBold", C.ink);
-    pdf.line(toc, 42, 78, 570, 78, C.ink, 1.2);
-
-    pdf.text(toc, "5-ACT GAME-DEV PRODUCTION ORDER (ARCHITECTURE -> ASSETS -> IMMERSION -> MULTIPLAYER -> SHIP)", 42, 88, 7.6, "sansBold", C.soft);
-    let ty = 104;
-    DATA.chapters.forEach((ch, idx) => {
-      const startPage = firstChapterPage + idx * 2;
-      pdf.text(toc, ch.num, 42, ty, 8.8, "mono", C.forest);
-      pdf.text(toc, `${ch.title}`, 62, ty, 9.0, "sansBold", C.ink);
-      pdf.text(toc, `${ch.stageBadge ? ch.stageBadge.split("·")[0].trim() + " | " : ""}Terms ${ch.range} (p. ${startPage})`, 360, ty, 7.4, "mono", C.soft, "right", 210);
-      pdf.text(toc, ch.summary, 62, ty + 10.5, 7.3, "sans", C.muted);
-      pdf.line(toc, 42, ty + 22, 570, ty + 22, [0.92, 0.91, 0.88], 0.45);
-      ty += 27.5;
+    // Precompute exact cumulative start pages for every chapter (2 terms per page)
+    const chapterStartPages = [];
+    let runningPage = firstChapterPage;
+    DATA.chapters.forEach((ch) => {
+      chapterStartPages.push(runningPage);
+      const count = DATA.terms.filter((t) => t.chapterId === ch.id).length;
+      runningPage += Math.max(1, Math.ceil(count / 2));
     });
 
-    // 5-Part Formula Callout Box at bottom of TOC
-    const fy = Math.max(ty + 6, 578);
-    pdf.rect(toc, 42, fy, 528, 142, C.forestTint, [0.75, 0.84, 0.79], 0.8);
+    const toc = pdf.newPage();
+    pdf.text(toc, "NAVIGATION & OVERVIEW", 42, 34, 8, "sansBold", C.forest);
+    pdf.text(toc, "Contents", 42, 48, 22, "serifBold", C.ink);
+    pdf.line(toc, 42, 76, 570, 76, C.ink, 1.2);
+
+    pdf.text(toc, "5-ACT GAME-DEV PRODUCTION ORDER (ARCHITECTURE -> ASSETS -> IMMERSION -> MULTIPLAYER -> SHIP)", 42, 86, 7.5, "sansBold", C.soft);
+    const halfCount = Math.ceil(DATA.chapters.length / 2);
+    const colW = 256;
+    const colGap = 16;
+    const rowStep = 45.5;
+    DATA.chapters.forEach((ch, idx) => {
+      const colIdx = idx < halfCount ? 0 : 1;
+      const rowIdx = idx < halfCount ? idx : idx - halfCount;
+      const cx = 42 + colIdx * (colW + colGap);
+      const ty = 102 + rowIdx * rowStep;
+      const startPage = chapterStartPages[idx];
+      const stageShort = ch.stageBadge ? ch.stageBadge.split("·")[0].trim() : "";
+
+      pdf.text(toc, ch.num, cx, ty, 8.2, "mono", C.forest);
+      pdf.textBlock(toc, ch.title, cx + 18, ty, colW - 68, 7.8, 9.4, "sansBold", C.ink, 2);
+      pdf.text(toc, `p. ${startPage}`, cx + colW - 46, ty, 7.4, "mono", C.forest, "right", 46);
+      pdf.text(toc, `${stageShort ? stageShort + " | " : ""}#${ch.range}`, cx + colW - 76, ty + 10.5, 6.4, "mono", C.soft, "right", 76);
+      pdf.textBlock(toc, ch.summary, cx + 18, ty + 21, colW - 18, 6.4, 8.2, "sans", C.muted, 2);
+      pdf.line(toc, cx, ty + 41.5, cx + colW, ty + 41.5, [0.92, 0.91, 0.88], 0.45);
+    });
+
+    // 5-Part Formula Callout Box cleanly anchored below the 2-column TOC (ends at y=724, well above footer y=756)
+    const fy = 576;
+    pdf.rect(toc, 42, fy, 528, 146, C.forestTint, [0.75, 0.84, 0.79], 0.8);
     pdf.text(toc, "THE 5-PART BEST-RESULTS PROMPT FORMULA", 58, fy + 12, 8.4, "sansBold", C.forest);
     pdf.textBlock(
       toc,
@@ -427,7 +445,7 @@
       "4. UI, Controls & Modes  -  Specify safe-margin HUDs, unified input, and PvP/Co-Op/PvEvP rules.",
       "5. Polish, 60 FPS & Modding  -  Add ACES/AgX grade, instancing/LODs, and sandboxed mod hooks."
     ];
-    let sy = fy + 50;
+    let sy = fy + 52;
     steps.forEach((st) => {
       pdf.text(toc, st, 64, sy, 8.1, "sans", C.ink);
       sy += 16;
@@ -509,7 +527,7 @@
     });
 
     // ------------------------------------------------------------------
-    // PAGES 7+: ALL 12 CHAPTERS / 48 ILLUSTRATED TERM CARDS (2 per page)
+    // CHAPTER SPREADS: ALL 20 CHAPTERS / 109 ILLUSTRATED TERM CARDS (2 per page)
     // ------------------------------------------------------------------
     DATA.chapters.forEach((ch) => {
       const chTerms = DATA.terms.filter((t) => t.chapterId === ch.id);
@@ -517,9 +535,9 @@
         const pg = pdf.newPage();
         // Compact chapter header banner on each spread (cleanly bounded within 528pt width)
         const stageShort = ch.stageBadge ? `  |  ${ch.stageBadge.split("·")[0].trim().toUpperCase()}` : "";
-        pdf.text(pg, `CHAPTER ${ch.num}  -  ${ch.title.toUpperCase()}${stageShort}`, 42, 34, 8.2, "sansBold", C.forest);
-        pdf.text(pg, ch.summary, 42, 47, 8, "sans", C.muted);
-        pdf.line(pg, 42, 62, 570, 62, C.forest, 1.2);
+        pdf.textBlock(pg, `CHAPTER ${ch.num}  -  ${ch.title.toUpperCase()}${stageShort}`, 42, 30, 528, 8.0, 9.6, "sansBold", C.forest, 1);
+        pdf.textBlock(pg, ch.summary, 42, 42, 528, 7.4, 9.4, "sans", C.muted, 2);
+        pdf.line(pg, 42, 64, 570, 64, C.forest, 1.2);
 
         for (let slot = 0; slot < 2; slot++) {
           const term = chTerms[i + slot];
@@ -587,7 +605,7 @@
 
     const blob = pdf.buildBlob();
     const safeEng = eng.id.replace(/[^a-z0-9]/gi, "");
-    const filename = `The-Visual-Prompt-Guide-${safeEng}.pdf`;
+    const filename = `The-Prompt-Guide-Visuals-${safeEng}.pdf`;
     return { blob, filename, engName: eng.name };
   }
 
